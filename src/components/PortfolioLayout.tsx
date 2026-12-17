@@ -7,6 +7,7 @@ import {
   languages,
   other,
   profile,
+  projects,
   seminars,
   software,
   techStack,
@@ -19,8 +20,10 @@ import { Timeline } from "./Timeline";
 const expertise: { list: LabeledList; wide?: boolean }[] = [
   { list: techStack[0], wide: true },
   { list: techStack[1] },
-  { list: techStack[2] },
+  { list: techStack[4] },
+  { list: techStack[2], wide: true },
   { list: software, wide: true },
+  { list: techStack[3] },
   { list: cncControls },
   { list: languages },
   { list: interests },
@@ -101,16 +104,20 @@ export function PortfolioLayout({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
-      <Section id="experience" index="02" title={ui.experience[lang]}>
+      <Section id="projects" index="02" title={ui.projects[lang]}>
+        <Timeline entries={projects} lang={lang} />
+      </Section>
+
+      <Section id="experience" index="03" title={ui.experience[lang]}>
         <Timeline entries={experience} lang={lang} />
       </Section>
 
-      <Section id="about" index="03" title={ui.about[lang]}>
+      <Section id="about" index="04" title={ui.about[lang]}>
         <p className="pf-quote">{profile.focus[lang]}</p>
         <p className="pf-about">{profile.about[lang]}</p>
       </Section>
 
-      <Section id="further" index="04" title={ui.further[lang]}>
+      <Section id="further" index="05" title={ui.further[lang]}>
         <div className="pf-further">
           <div className="pf-subgroup">
             <h3 className="pf-subtitle">{ui.education[lang]}</h3>
@@ -127,7 +134,7 @@ export function PortfolioLayout({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
-      <Section id="contact" index="05" title={ui.contact[lang]} lead={ui.contactLead[lang]}>
+      <Section id="contact" index="06" title={ui.contact[lang]} lead={ui.contactLead[lang]}>
         <ul className="pf-links">
           {profile.links.map((link) => (
             <li key={link.href}>
