@@ -4,3 +4,21 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Umgebungsvariablen / Secrets
+.env
+.env.*
+!.env.example
+
+# Tests
+coverage/
+
+# Logs
+*.log
+
+# Betriebssystem
+Thumbs.db
+Desktop.ini
+
+# Von "next dev" erzeugte Agenten-Regeln
+AGENTS.md
