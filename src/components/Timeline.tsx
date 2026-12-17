@@ -13,7 +13,7 @@ export function Timeline({ entries, lang }: Props) {
         const bullets = entry.bullets?.[lang];
         const heading = (
           <div className="entry-head">
-            <span className="entry-period">{t(entry.period, lang)}</span>
+            {entry.period && <span className="entry-period">{t(entry.period, lang)}</span>}
             <span className="entry-title">{t(entry.title, lang)}</span>
             {entry.org && <span className="entry-org">{entry.org}</span>}
           </div>

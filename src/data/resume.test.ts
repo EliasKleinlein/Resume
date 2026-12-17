@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { education, experience, other, seminars, skills, techStack } from "./resume";
+import { education, experience, other, projects, seminars, skills, techStack } from "./resume";
 import type { TimelineEntry } from "./resume";
 
-const timelines: Record<string, TimelineEntry[]> = { experience, education, seminars, other };
+const timelines: Record<string, TimelineEntry[]> = { projects, experience, education, seminars, other };
 
 describe("Lebenslauf-Daten", () => {
   it.each(Object.entries(timelines))("%s: Stichpunkte sind in beiden Sprachen gleich lang", (_, entries) => {
