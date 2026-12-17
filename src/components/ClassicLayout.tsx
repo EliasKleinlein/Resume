@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { education, experience, other, profile, seminars, skills, techStack, ui } from "@/data/resume";
+import { education, experience, other, profile, projects, seminars, skills, techStack, ui } from "@/data/resume";
 import type { Lang } from "@/lib/i18n";
 import { TagGroups } from "./TagGroups";
 import { Timeline } from "./Timeline";
@@ -29,6 +29,10 @@ export function ClassicLayout({ lang }: { lang: Lang }) {
 
         <Section id="tech-stack" title={ui.techStack[lang]}>
           <TagGroups groups={techStack} lang={lang} />
+        </Section>
+
+        <Section id="projects" title={ui.projects[lang]}>
+          <Timeline entries={projects} lang={lang} />
         </Section>
 
         <Section id="experience" title={ui.experience[lang]}>

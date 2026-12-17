@@ -1,7 +1,7 @@
 import type { Lang, Localized, Text } from "@/lib/i18n";
 
 export interface TimelineEntry {
-  period: Text;
+  period?: Text;
   title: Text;
   org?: string;
   bullets?: Record<Lang, string[]>;
@@ -20,12 +20,12 @@ export const profile = {
     en: "State-certified Mechanical Engineering Technician | Software Engineering & AI",
   } satisfies Localized,
   focus: {
-    de: "Weiterbildung Software Engineering & AI an der WBS Coding School (03.2026 – 03.2027).",
-    en: "Software Engineering & AI program at WBS Coding School (03.2026 – 03.2027).",
+    de: "Weiterbildung Software Engineering & AI an der WBS Coding School (03.2026 – 03.2027). Pflichtpraktikum IT Industrie 4.0: Februar–März 2027.",
+    en: "Software Engineering & AI program at WBS Coding School (03.2026 – 03.2027). Mandatory internship IT Industry 4.0: February–March 2027.",
   } satisfies Localized,
   about: {
-    de: "Ich habe eine Ausbildung zum Zerspanungsmechaniker abgeschlossen, mehrere Jahre komplexe Teile auf CNC-Fräs- und Drehzentren programmiert und mich zum staatlich geprüften Maschinenbautechniker weitergebildet. Heute lerne ich Software Engineering & AI und verbinde dieses technische Verständnis mit dem Entwickeln von Software.",
-    en: "I completed my training as a cutting machine operator, spent several years programming complex components on CNC milling and turning centers, and further trained as a state-certified mechanical engineering technician. Today I am learning Software Engineering & AI and combining that technical background with software development.",
+    de: "Ich habe eine Ausbildung zum Zerspanungsmechaniker abgeschlossen, mehrere Jahre komplexe Teile auf CNC-Fräs- und Drehzentren programmiert und mich zum staatlich geprüften Maschinenbautechniker weitergebildet. Dazu kommt Berufserfahrung im technischen Produktmanagement und in der Projektkoordination. Heute lerne ich Software Engineering & AI und verbinde dieses technische Verständnis für Fertigung und Prozessqualität mit dem Entwickeln von Software und mit IT-Automatisierung.",
+    en: "I completed my training as a cutting machine operator, spent several years programming complex components on CNC milling and turning centers, and further trained as a state-certified mechanical engineering technician. I also have professional experience in technical product management and project coordination. Today I am learning Software Engineering & AI and combining that technical background in manufacturing and process quality with software development and IT automation.",
   } satisfies Localized,
   links: [{ label: "GitHub", href: "https://github.com/EliasKleinlein" }],
 };
@@ -49,9 +49,10 @@ export const ui = {
   print: { de: "Lebenslauf drucken", en: "Print résumé" },
   expertise: { de: "Expertise", en: "Expertise" },
   expertiseLead: {
-    de: "Technologien, Werkzeuge und Sprachen, mit denen ich arbeite.",
-    en: "Technologies, tools and languages I work with.",
+    de: "Technologien, Werkzeuge und Sprachen, mit denen ich arbeite, sowie Inhalte meiner Weiterbildung.",
+    en: "Technologies, tools and languages I work with, plus topics from my training.",
   },
+  projects: { de: "Ausgewählte IT-Projekte", en: "Selected IT projects" },
   about: { de: "Über mich", en: "About" },
   further: { de: "Weitere Stationen", en: "Further stations" },
   contact: { de: "Kontakt", en: "Contact" },
@@ -68,11 +69,95 @@ export const techStack: LabeledList[] = [
   },
   {
     label: "Frameworks",
-    items: ["Flask", "React", "Next.js", "ASP.NET"],
+    items: ["Flask", "React", "React Router", "Next.js", "ASP.NET", "Tailwind CSS"],
   },
   {
     label: { de: "Themen", en: "Topics" },
-    items: ["Frontend Engineering", "Backend Engineering", "RESTful APIs", "Testing"],
+    items: [
+      "Frontend Engineering",
+      "Backend Engineering",
+      "RESTful APIs",
+      { de: "Full-Stack-Integration", en: "Full-stack integration" },
+      "Testing",
+      { de: "Unit- und Integrationstests", en: "Unit and integration tests" },
+      { de: "Authentifizierung", en: "Authentication" },
+      { de: "Autorisierung", en: "Authorization" },
+      { de: "Relationale Datenbanken", en: "Relational databases" },
+      { de: "Datenstrukturen", en: "Data structures" },
+      { de: "Algorithmen", en: "Algorithms" },
+      { de: "Objektorientierte Programmierung", en: "Object-oriented programming" },
+    ],
+  },
+  {
+    label: "Cloud & DevOps",
+    items: [
+      { de: "Microsoft Azure (AZ-900-Vorbereitung)", en: "Microsoft Azure (preparing for AZ-900)" },
+      "Docker",
+      "Microservices",
+      "Git",
+      "GitHub",
+      "WSL/Linux",
+      "Continuous Delivery",
+    ],
+  },
+  {
+    label: { de: "KI & Automatisierung", en: "AI & automation" },
+    items: [
+      "n8n",
+      "Langflow",
+      "Ollama",
+      { de: "LLM-APIs", en: "LLM APIs" },
+      "Prompt Engineering",
+      "Model Context Protocol (MCP)",
+      { de: "Multi-Agenten-Systeme", en: "Multi-agent systems" },
+    ],
+  },
+];
+
+export const projects: TimelineEntry[] = [
+  {
+    title: {
+      de: "Lokale Automatisierungs- und KI-Agenten-Workflows",
+      en: "Local automation and AI agent workflows",
+    },
+    bullets: {
+      de: [
+        "Aufbau containerbasierter Anwendungen und automatisierter Workflows mit n8n, Docker und Ollama",
+        "Auftragsprüfung, Freigabeschritte und kontrollierte Übergaben",
+      ],
+      en: [
+        "Building container-based applications and automated workflows with n8n, Docker and Ollama",
+        "Task checks, approval steps and controlled handovers",
+      ],
+    },
+  },
+  {
+    title: { de: "VoraConda – Webbasierte Anwendung", en: "VoraConda – Web-based application" },
+    bullets: {
+      de: [
+        "Kleines, bisher gelungenes Browser-Spiel",
+        "Entwickelt mit JavaScript, Benutzeroberfläche, Spielzustand und lokaler Speicherung",
+      ],
+      en: [
+        "Small browser game that has turned out well so far",
+        "Developed with JavaScript, user interface, game state and local storage",
+      ],
+    },
+  },
+  {
+    title: { de: "LYRA – Persönliche KI-Assistentin", en: "LYRA – Personal AI assistant" },
+    bullets: {
+      de: ["KI-Assistentin in Entwicklung zur Organisation von Terminen, Aufgaben und Projekten"],
+      en: ["AI assistant in development for organizing appointments, tasks and projects"],
+    },
+  },
+  {
+    title: { de: "Portfolio und digitaler Lebenslauf", en: "Portfolio and digital résumé" },
+    org: "eliaskleinlein.github.io/Resume",
+    bullets: {
+      de: ["Responsive Webanwendung mit React, TypeScript und Next.js zur Darstellung von Projekten und Berufserfahrung"],
+      en: ["Responsive web application built with React, TypeScript and Next.js to present projects and work experience"],
+    },
   },
 ];
 
@@ -148,6 +233,7 @@ export const experience: TimelineEntry[] = [
         "Analyse der Lebensläufe und Erstellung der Kandidatenprofile",
         "Vermittlung von Fach- und Führungskräften in den MINT-Berufen mit Fokus auf IT und Engineering in der Metropolregion Nürnberg",
         "Planung, Vorbereitung und Organisation von Vorstellungsgesprächen und Kundenterminen (360°)",
+        "Analyse fachlicher Kundenanforderungen",
         "Weitere Aufgaben entsprechen den unten genannten",
       ],
       en: [
@@ -155,6 +241,7 @@ export const experience: TimelineEntry[] = [
         "Analysis of CVs and creation of candidate profiles",
         "Placement of specialists and executives in STEM professions with a focus on IT and engineering in the Nuremberg metropolitan region",
         "Planning, preparation and organization of job interviews and client meetings (360°)",
+        "Analysis of clients' technical requirements",
         "Further tasks as listed below",
       ],
     },
@@ -172,6 +259,7 @@ export const experience: TimelineEntry[] = [
         "Vermittlung von Fach- und Führungskräften in den gewerblichen und technischen Berufszweigen",
         "Beratung, Einstellung und Betreuung von Projektmitarbeitern vom On- bis hin zum Offboarding",
         "Planung, Vorbereitung und Organisation von Vorstellungsgesprächen und Kundenterminen",
+        "Beratung industrieller Kunden und Projektkoordination",
       ],
       en: [
         "Acquisition of new customers",
@@ -181,6 +269,7 @@ export const experience: TimelineEntry[] = [
         "Placement of specialists and executives in industrial and technical professions",
         "Consulting, hiring and supporting project employees from onboarding to offboarding",
         "Planning, preparation and organization of job interviews and client meetings",
+        "Consulting for industrial clients and project coordination",
       ],
     },
   },
@@ -308,6 +397,16 @@ export const education: TimelineEntry[] = [
     period: "03.2026 – 03.2027",
     title: "Software Engineering & AI",
     org: "WBS Coding School",
+    bullets: {
+      de: [
+        "Vollzeitweiterbildung mit Schwerpunkt Programmierung und Webentwicklung",
+        "Abschluss voraussichtlich 03.2027",
+      ],
+      en: [
+        "Full-time program with a focus on programming and web development",
+        "Expected completion: 03.2027",
+      ],
+    },
   },
   {
     period: { de: "07.2024 – heute", en: "07.2024 – present" },
